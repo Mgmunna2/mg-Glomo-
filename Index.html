@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MG Glomo — Website Build</title>
+    <style>
+        :root {
+            --bg: #080b12;
+            --surface: #111726;
+            --surface-2: #182136;
+            --text: #f3f6fb;
+            --muted: #9aa6bd;
+            --primary: #4f46e5;
+            --primary-2: #06b6d4;
+            --gold: #facc15;
+            --border: rgba(255, 255, 255, 0.11);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 12% 8%, rgba(79, 70, 229, 0.18), transparent 40%),
+                radial-gradient(circle at 88% 18%, rgba(6, 182, 212, 0.14), transparent 42%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Top Offer Bar */
+        .top-banner {
+            background: linear-gradient(90deg, #1e1b4b, #4338ca, #1e1b4b);
+            color: #fef3c7;
+            text-align: center;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Clean Header / Taskbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(8, 11, 18, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            min-width: 0;
+        }
+
+        .logo-mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #4f46e5, #06b6d4);
+            border: 1.5px solid rgba(250, 204, 21, 0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 0 #1e1b4b, 0 10px 20px rgba(79, 70, 229, 0.35);
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+
+        .brand:hover .logo-mark {
+            transform: translateY(-2px) rotateY(18deg);
+        }
+
+        .brand-titles {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.15;
+            min-width: 0;
+        }
+
+        .brand-titles strong {
+            font-size: 17.5px;
+            font-weight: 900;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+            background: linear-gradient(90deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-titles span {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--primary-2);
+            letter-spacing: 0.7px;
+            text-transform: uppercase;
+            margin-top: 2px;
+            white-space: nowrap;
+        }
+
+        .lang-btn {
+            background: var(--surface-2);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            color: var(--text);
+            padding: 8px 14px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 3px 0 #0d1322;
+            transition: transform 0.15s ease, border-color 0.2s ease;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--primary-2);
+        }
+
+        .lang-btn:active {
+            transform: translateY(2px);
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 18px;
+        }
+
+        /* 3D Hero Section */
+        .hero {
+            perspective: 1200px;
+            padding: 46px 0 42px;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .hero-badge-3d {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: var(--primary-2);
+            font-size: 11.5px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .cube-mini {
+            width: 10px;
+            height: 10px;
+            background: var(--gold);
+            display: inline-block;
+            animation: spinCube3D 4s linear infinite;
+        }
+
+        @keyframes spinCube3D {
+            0% { transform: rotateX(0deg) rotateY(0deg); }
+            50% { transform: rotateX(180deg) rotateY(180deg); }
+            100% { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 4.8vw, 48px);
+            line-height: 1.14;
+            font-weight: 900;
+            margin-bottom: 14px;
+        }
+
+        .hero p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-bottom: 22px;
+            max-width: 520px;
+        }
+
+        .hero-meta {
+            margin-top: 14px;
+            font-size: 12.5px;
+            color: var(--muted);
+        }
+
+        /* 3D Depth Buttons */
+        .btn-3d {
+            background: linear-gradient(135deg, var(--primary), #6366f1);
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 800;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 5px 0 #2e298e, 0 12px 24px rgba(79, 70, 229, 0.35);
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #2e298e;
+        }
+
+        .btn-3d-alt {
+            background: var(--surface-2);
+            color: var(--text);
+            padding: 11px 18px;
+            border-radius: 10px;
+            font-size: 13.5px;
+            font-weight: 700;
+            text-decoration: none;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: inline-block;
+            box-shadow: 0 4px 0 #0b101d;
+            transition: transform 0.15s ease;
+        }
+
+        .btn-3d-alt:hover {
+            border-color: var(--primary-2);
+            transform: translateY(-2px);
+        }
+
+        /* Hero 3D Interactive Poster Card */
+        .preview-window {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55);
+            transform-style: preserve-3d;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .preview-window:hover {
+            border-color: rgba(6, 182, 212, 0.6);
+        }
+
+        .poster-tag {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: rgba(8, 11, 18, 0.85);
+            border: 1px solid var(--primary-2);
+            color: var(--primary-2);
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 10px;
+            border-radius: 999px;
+            z-index: 2;
+        }
+
+        .preview-photo {
+            width: 100%;
+            height: 215px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .preview-body {
+            padding: 16px;
+        }
+
+        .preview-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--muted);
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 12px;
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .kpi-box {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+        }
+
+        .kpi-box small {
+            display: block;
+            font-size: 11px;
+            color: var(--muted);
+        }
+
+        .kpi-box strong {
+            font-size: 15px;
+        }
+
+        /* Looping Marquee Strip */
+        .loop-section {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--surface);
+            padding: 15px 0;
+            overflow: hidden;
+        }
+
+        .loop-track {
+            display: flex;
+            width: max-content;
+            animation: loopScroll 26s linear infinite;
+        }
+
+        .loop-track:hover {
+            animation-play-state: paused;
+        }
+
+        .loop-group {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+            padding-right: 28px;
+        }
+
+        .loop-item {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text);
+            white-space: nowrap;
+            cursor: pointer;
+            padding: 4px 10px;
+            border-radius: 6px;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .loop-item:hover {
+            background: rgba(79, 70, 229, 0.25);
+            color: var(--gold);
+        }
+
+        @keyframes loopScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sec-title {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .sec-sub {
+            color: var(--muted);
+            font-size: 14.5px;
+            margin-bottom: 26px;
+            max-width: 660px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            perspective: 1000px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 18px;
+            perspective: 1000px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+            perspective: 1000px;
+        }
+
+        /* 3D Interactive Cards & Posters */
+        .card-3d {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+
+        .card-3d:hover {
+            border-color: rgba(6, 182, 212, 0.55);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .photo-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            border-color: rgba(250, 204, 21, 0.6);
+            box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .photo-card img {
+            width: 100%;
+            height: 175px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+            transition: transform 0.35s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .photo-card-body {
+            padding: 18px;
+        }
+
+        .click-hint {
+            display: inline-block;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-2);
+        }
+
+        .card-3d .num {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary-2);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .card-3d h3, .photo-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .card-3d p, .photo-card p {
+            font-size: 13.5px;
+            color: var(--muted);
+        }
+
+        /* Pricing */
+        .price-tag {
+            font-size: 26px;
+            font-weight: 900;
+            margin: 10px 0 6px;
+        }
+
+        .price-tag s {
+            font-size: 15px;
+            color: var(--muted);
+            font-weight: 500;
+            margin-right: 6px;
+        }
+
+        .feat-list {
+            list-style: none;
+            margin: 14px 0 18px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .feat-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* CTA Band */
+        .cta-band {
+            padding: 64px 0;
+            text-align: center;
+        }
+
+        .cta-band h2 {
+            font-size: 30px;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        /* Interactive Loop Popup Modal */
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 6, 12, 0.82);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .popup-overlay.open {
+            display: flex;
+            animation: popFade 0.22s ease;
+        }
+
+        @keyframes popFade {
+            from { opacity: 0; transform: scale(0.94); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .popup-box {
+            width: 100%;
+            max-width: 470px;
+            background: var(--surface);
+            border: 1.5px solid rgba(6, 182, 212, 0.55);
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75);
+        }
+
+        .popup-img {
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .popup-content {
+            padding: 20px;
+        }
+
+        .popup-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .popup-badge {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--gold);
+            background: rgba(250, 204, 21, 0.14);
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .popup-close {
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .popup-content h3 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .popup-content p {
+            font-size: 13.5px;
+            color: var(--muted);
+            margin-bottom: 16px;
+        }
+
+        .popup-nav-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .popup-nav-row button {
+            flex: 1;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .popup-nav-row button:hover {
+            border-color: var(--primary-2);
+        }
+
+        /* Footer with Builder Details, Address & Social */
+        footer {
+            background: #060910;
+            border-top: 1px solid var(--border);
+            padding: 46px 0 28px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 28px;
+        }
+
+        footer h4 {
+            color: var(--text);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        footer ul {
+            list-style: none;
+        }
+
+        footer li {
+            margin-bottom: 6px;
+        }
+
+        footer a {
+            color: var(--muted);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
+        .builder-card-footer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            margin-bottom: 22px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .builder-info strong {
+            display: block;
+            color: var(--text);
+            font-size: 15px;
+            margin-bottom: 3px;
+        }
+
+        .builder-info span {
+            display: block;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .social-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .soc-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+
+        .soc-btn:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .soc-btn svg {
+            width: 19px;
+            height: 19px;
+            fill: currentColor;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .hero, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+  @media (max-width: 420px) {
+            .brand-titles strong {
+                font-size: 15.5px;
+            }
+            .brand-titles span {
+                font-size: 10px;
+            }
+            .lang-btn {
+                padding: 7px 11px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Offer Bar -->
+    <div class="top-banner" id="topBanner">
+        Limited-time offer: 50% off all plans — use code BUILD26AD at checkout
+    </div>
+
+    <!-- Clean Header (Taskbar) -->
+    <header>
+        <div class="nav-wrap">
+            <a href="#top" class="brand" onclick="openLoopPopup(0); return false;">
+                <div class="logo-mark" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 18V6L8.5 13L14 6V18" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M21 12H17.5V15.5C17.5 16.9 18.6 18 20 18H21V12Z" stroke="#FACC15" stroke-width="2.1" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="brand-titles">
+                    <strong>MG Glomo</strong>
+                    <span id="brandSub">Website Build</span>
+                </div>
+            </a>
+
+            <button class="lang-btn" id="langBtn" onclick="toggleLang()">हिंदी / English</button>
+        </div>
+    </header>
+
+    <!-- Hero Section with 3D Interactive Poster -->
+    <section class="hero container" id="top">
+        <div>
+            <div class="hero-badge-3d">
+                <span class="cube-mini"></span>
+                <span>3D INTERACTIVE • MG GLOMO</span>
+            </div>
+            <h1 id="heroTitle">From Idea to App. In Minutes</h1>
+            <p id="heroDesc">Describe your idea and MG Glomo turns it into a real, functional website or web application — complete with design, features and editable code.</p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+                <button class="btn-3d" id="heroBtn" onclick="handleBuildUpClick()">Build Up ➔</button>
+                <a href="#what-you-can-build" class="btn-3d-alt" id="heroExploreBtn">Explore Posters ↓</a>
+            </div>
+            <div class="hero-meta" id="heroMeta">
+                10 free credits · No credit card required · Click any poster to explore
+            </div>
+        </div>
+
+        <div class="preview-window" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(0); jumpToSection('what-you-can-build')">
+            <span class="poster-tag">Click Poster ↗</span>
+            <img class="preview-photo" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="MG Glomo Website Build Preview">
+            <div class="preview-body">
+                <div class="preview-bar">
+                    <span>your-project.mg-glomo.app</span>
+                    <span>MG Glomo • Website Build</span>
+                </div>
+                <div class="kpi-grid">
+                    <div class="kpi-box"><small>Revenue</small><strong>$128.4k</strong></div>
+                    <div class="kpi-box"><small>Open deals</small><strong>342</strong></div>
+                    <div class="kpi-box"><small>Win rate</small><strong>38%</strong></div>
+                </div>
+                <div style="font-size:12px; color:var(--muted);">
+                    No coding required · Real code · Instant preview · Custom domains · GitHub Integration
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Looping Marquee Strip -->
+    <div class="loop-section">
+        <div class="loop-track">
+            <div class="loop-group">
+                <span class="loop-item" onclick="openLoopPopup(0)">MG Glomo • Website Build</span>
+                <span class="loop-item" onclick="openLoopPopup(1)">Online Stores</span>
+                <span class="loop-item" onclick="openLoopPopup(2)">Web Apps & SaaS</span>
+                <span class="loop-item" onclick="openLoopPopup(3)">Booking Platforms</span>
+                <span class="loop-item" onclick="openLoopPopup(4)">Chat & Interactive Builder</span>
+                <span class="loop-item" onclick="openLoopPopup(5)">Real Editable Code</span>
+            </div>
+            <div class="loop-group" aria-hidden="true">
+                <span class="loop-item" onclick="openLoopPopup(0)">MG Glomo • Website Build</span>
+                <span class="loop-item" onclick="openLoopPopup(1)">Online Stores</span>
+                <span class="loop-item" onclick="openLoopPopup(2)">Web Apps & SaaS</span>
+                <span class="loop-item" onclick="openLoopPopup(3)">Booking Platforms</span>
+                <span class="loop-item" onclick="openLoopPopup(4)">Chat & Interactive Builder</span>
+                <span class="loop-item" onclick="openLoopPopup(5)">Real Editable Code</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- How It Works (3D Cards -> Clicking opens Popup & loops forward) -->
+    <section class="section container" id="how-it-works">
+        <h2 class="sec-title" id="howTitle">HOW IT WORKS</h2>
+        <p class="sec-sub" id="howSub">From idea to live product. Click any step card to preview the workflow and move forward.</p>
+
+        <div class="grid-4">
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(0); jumpToSection('what-you-can-build')">
+                <span class="num">01</span>
+                <h3>Describe your idea</h3>
+                <p>Tell MG Glomo what you want to create. Start with a sentence, a business idea or a detailed specification.</p>
+                <span class="click-hint">Open Step 01 ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(1); jumpToSection('features')">
+                <span class="num">02</span>
+                <h3>Let MG Glomo build it</h3>
+                <p>MG Glomo creates the interface, pages and functionality while you guide the project.</p>
+                <span class="click-hint">Open Step 02 ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(2); jumpToSection('workflow')">
+                <span class="num">03</span>
+                <h3>Customize everything</h3>
+                <p>Keep improving your project or edit the generated code directly.</p>
+                <span class="click-hint">Open Step 03 ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(3); jumpToSection('pricing')">
+                <span class="num">04</span>
+                <h3>Launch</h3>
+                <p>Connect your domain, publish your project and start sharing it with the world.</p>
+                <span class="click-hint">Open Step 04 ↗</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- What You Can Build (Interactive 3D Posters with Loop Navigation) -->
+    <section class="section container" id="what-you-can-build">
+        <h2 class="sec-title" id="buildTitle">What you can build</h2>
+        <p class="sec-sub" id="buildSub">Click on any poster to open its full 3D preview popup and jump across sections in a continuous loop.</p>
+
+        <div class="grid-3">
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(0); jumpToSection('features')">
+                <span class="poster-tag">Poster 01</span>
+                <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=80" alt="Build Websites">
+                <div class="photo-card-body">
+                    <h3>Build Websites</h3>
+                    <p>Business, portfolio, blog & more</p>
+                    <span class="click-hint">Tap Poster to Open ↗</span>
+                </div>
+            </div>
+
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(1); jumpToSection('workflow')">
+                <span class="poster-tag">Poster 02</span>
+                <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=80" alt="Online Stores">
+                <div class="photo-card-body">
+                    <h3>Online Stores</h3>
+                    <p>Sell your products or services</p>
+                    <span class="click-hint">Tap Poster to Open ↗</span>
+                </div>
+            </div>
+
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(2); jumpToSection('pricing')">
+                <span class="poster-tag">Poster 03</span>
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="Web Apps & SaaS">
+                <div class="photo-card-body">
+                    <h3>Web Apps & SaaS</h3>
+                    <p>Custom tools & dashboards</p>
+                    <span class="click-hint">Tap Poster to Open ↗</span>
+                </div>
+            </div>
+
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(3); jumpToSection('how-it-works')">
+                <span class="poster-tag">Poster 04</span>
+                <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80" alt="Booking Platforms">
+                <div class="photo-card-body">
+                    <h3>Booking Platforms</h3>
+                    <p>Appointments & reservations</p>
+                    <span class="click-hint">Tap Poster to Open ↗</span>
+                </div>
+            </div>
+
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(4); jumpToSection('cta')">
+                <span class="poster-tag">Poster 05</span>
+                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="Chat & Interactive Builder">
+                <div class="photo-card-body">
+                    <h3>Chat & Interactive Builder</h3>
+                    <p>Add interactive flows to your website or app</p>
+                    <span class="click-hint">Tap Poster to Open ↗</span>
+                </div>
+            </div>
+
+            <div class="photo-card" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(5); jumpToSection('top')">
+                <span class="poster-tag">Poster 06</span>
+                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80" alt="Real Editable Code">
+                <div class="photo-card-body">
+                    <h3>Real Editable Code</h3>
+                    <p>Push your project to your own GitHub repo anytime</p>
+                    <span class="click-hint">Tap Poster to Loop Top ↗</span>
+                </div>
+            </div>
+        </div>
+    </section>
+ <!-- Features -->
+    <section class="section container" id="features">
+        <h2 class="sec-title" id="featTitle">Build smarter, not harder</h2>
+        <p class="sec-sub" id="featSub">MG Glomo is not just a landing page generator. Build real products with real functionality, components, API routes and live deployment.</p>
+
+        <div class="grid-3">
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(0)">
+                <h3>Website & App Generator</h3>
+                <p>Describe your project once. MG Glomo generates pages, components and flows until it matches your vision.</p>
+                <span class="click-hint">Preview Details ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(2)">
+                <h3>Pre-built Components</h3>
+                <p>Forms, auth, payments and dashboards, ready to use in your project overview.</p>
+                <span class="click-hint">Preview Details ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(5)">
+                <h3>Custom Domains & One-Click Deploy</h3>
+                <p>Connect your own domain and publish updates to production in seconds.</p>
+                <span class="click-hint">Preview Details ↗</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Extended Workflow & Ownership Section -->
+    <section class="section container" id="workflow">
+        <h2 class="sec-title" id="workTitle">Your product. Your code.</h2>
+        <p class="sec-sub" id="workSub">MG Glomo creates real editable code. You are not locked into a static template or a closed visual editor — take your project anywhere.</p>
+
+        <div class="grid-2">
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(4)">
+                <span class="num">PROJECT OVERVIEW</span>
+                <h3>Everything about your build in one place</h3>
+                <p>Manage pages, components, forms, and live updates cleanly as your product grows from an idea into a full platform.</p>
+                <span class="click-hint">Open Overview Popup ↗</span>
+            </div>
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openLoopPopup(1)">
+                <span class="num">LIVE DEPLOYMENT</span>
+                <h3>Publish fast with custom domains</h3>
+                <p>Connect your domain when ready, review changes instantly, and keep your site running smoothly with flexible credits.</p>
+                <span class="click-hint">Open Deployment Popup ↗</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section container" id="pricing">
+        <h2 class="sec-title" id="priceTitle">Pricing</h2>
+        <p class="sec-sub" id="priceSub">Start free. Build when you are ready. Click any plan to view details or book directly.</p>
+
+        <div class="grid-4">
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openPlanPopup('Starter Plan ($3)', '100 credits + 35 credits/mo to keep live. Access to all templates, custom domain & email support.')">
+                <span class="num">SALE</span>
+                <h3>Starter</h3>
+                <p>For first projects and getting started.</p>
+                <div class="price-tag"><s>$15</s> ₹1500 <span style="font-size:12px; font-weight:500; color:var(--muted);">one-time</span></div>
+                <ul class="feat-list">
+                    <li>100 credits + 35 credits/mo to keep live</li>
+                    <li>Access to all templates</li>
+                    <li>Live deployment with custom domain</li>
+                    <li>Email support</li>
+                </ul>
+                <button class="btn-3d" style="width:100%; text-align:center;">Buy</button>
+            </div>
+
+            <div class="card-3d" style="border-color: rgba(79, 70, 229, 0.7);" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openPlanPopup('Growth Plan ($23)', '200 credits + 35 credits/mo to keep live. Access to all templates, custom domain & priority support.')">
+                <span class="num">MOST POPULAR</span>
+                <h3>Growth</h3>
+                <p>For ongoing projects with regular changes.</p>
+                <div class="price-tag">₹1299 <span style="font-size:12px; font-weight:500; color:var(--muted);">one-time</span></div>
+                <ul class="feat-list">
+                    <li>200 credits + 35 credits/mo to keep live</li>
+                    <li>Access to all templates</li>
+                    <li>Live deployment with custom domain</li>
+                    <li>Priority support</li>
+                </ul>
+                <button class="btn-3d" style="width:100%; text-align:center;">Buy</button>
+            </div>
+
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openPlanPopup('Pro Plan (₹1999)', '1000 credits + 35 credits/mo to keep live. Multiple projects at once with custom domains & priority support.')">
+                <span class="num">AGENCY</span>
+                <h3>Pro</h3>
+                <p>For agencies and power users with high volume.</p>
+                <div class="price-tag">₹1999 <span style="font-size:12px; font-weight:500; color:var(--muted);">one-time</span></div>
+                <ul class="feat-list">
+                    <li>1000 credits + 35 credits/mo to keep live</li>
+                    <li>Access to all templates</li>
+                    <li>Live deployment with custom domain</li>
+                    <li>Multiple projects at once</li>
+                </ul>
+                <button class="btn-3d" style="width:100%; text-align:center;">Buy</button>
+            </div>
+
+            <div class="card-3d" onmousemove="tilt3D(event, this)" onmouseleave="reset3D(this)" onclick="openPlanPopup('PrimePass 24h Demo (₹2599)', 'Built by our team — demo ready within 24h with 1st year domain included. Pay only once you approve the demo.')">
+                <span class="num">24H DEMO</span>
+                <h3>PrimePass</h3>
+                <p>We build it for you — demo ready in 24h.</p>
+                <div class="price-tag"><s>₹5000</s> ₹2599 <span style="font-size:12px; font-weight:500; color:var(--muted);">domain included</span></div>
+                <ul class="feat-list">
+                    <li>Built by our team, not by you</li>
+                    <li>Demo ready within 24h</li>
+                    <li>Domain included for the 1st year</li>
+                    <li>Pay only once you approve the demo</li>
+                </ul>
+                <button class="btn-3d" style="width:100%; text-align:center;">Send a request</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band container" id="cta">
+        <h2 id="ctaTitle">Have an idea? Build it with MG Glomo.</h2>
+        <p id="ctaDesc" style="color:var(--muted); margin-bottom:20px;">Turn your idea into a real website or web application. Start building for free and launch when you are ready.</p>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button class="btn-3d" id="ctaBtn" onclick="handleBuildUpClick()">Start building for free</button>
+            <a href="#top" class="btn-3d-alt">Back to Top ↑</a>
+        </div>
+        <div class="hero-meta">10 free credits · No credit card required</div>
+    </section>
+
+    <!-- Footer with Builder Details, Address & Social Links -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#top" class="brand" style="margin-bottom:10px;">
+                        <div class="logo-mark" aria-hidden="true">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                                <path d="M3 18V6L8.5 13L14 6V18" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M21 12H17.5V15.5C17.5 16.9 18.6 18 20 18H21V12Z" stroke="#FACC15" stroke-width="2.1" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <div class="brand-titles">
+                            <strong>MG Glomo</strong>
+                            <span class="foot-sub-txt">Website Build</span>
+                        </div>
+                    </a>
+                    <p>Build real websites and web applications. Describe your idea, customize the result and launch your product.</p>
+                </div>
+                <div>
+                    <h4>Product</h4>
+                    <ul>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#top">Get started</a></li>
+                        <li><a href="#features">Features</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#what-you-can-build">What you can build</a></li>
+                        <li><a href="tel:9334957500">Call: 9334957500</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="https://wa.me/919334957500" target="_blank">WhatsApp Support</a></li>
+                        <li><a href="#pricing">Plans</a></li>
+                        <li><a href="#what-you-can-build">Posters</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Builder Name, Address & Instagram / Facebook / Twitter -->
+            <div class="builder-card-footer">
+                <div class="builder-info">
+                    <strong id="builderNameTxt">Builder Name: Manikant Maurya</strong>
+                    <span id="builderAddrTxt">Address: Murarchak, Paliganj, Patna - 801110</span>
+                    <span>Contact: 9334957500</span>
+                </div>
+
+                <div class="social-bar">
+                    <!-- Instagram -->
+                    <a href="#" target="_blank" id="igLink" class="soc-btn" title="Instagram" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                    <!-- Facebook -->
+                    <a href="#" target="_blank" id="fbLink" class="soc-btn" title="Facebook" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.37 14.5 5 15.5 5H18V0h-3.808C10.5 0 9 1.5 9 4.615V8z"/></svg>
+                    </a>
+                    <!-- Twitter -->
+                    <a href="#" target="_blank" id="twLink" class="soc-btn" title="Twitter" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>10 free credits · No credit card required · Real editable code · Custom domains</span>
+                <span>© 2026 MG Glomo — Manikant Maurya. All rights reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Loop Popup Modal -->
+    <div class="popup-overlay" id="loopPopup" onclick="closePopupOnBg(event)">
+        <div class="popup-box">
+            <img id="popImg" class="popup-img" src="" alt="Preview">
+            <div class="popup-content">
+                <div class="popup-top">
+                    <span class="popup-badge" id="popBadge">MG GLOMO • 3D PREVIEW</span>
+                    <button class="popup-close" onclick="closeLoopPopup()">✕</button>
+                </div>
+                <h3 id="popTitle">Build Websites</h3>
+                <p id="popDesc">Business, portfolio, blog & more with responsive 3D design and editable code.</p>
+
+                <div class="popup-nav-row" id="popLoopNav">
+                    <button onclick="stepLoopPopup(-1)">← Previous Poster</button>
+                    <button onclick="stepLoopPopup(1)">Next Poster →</button>
+                </div>
+
+                <a id="popWaBtn" href="https://wa.me/919334957500" target="_blank" class="btn-3d" style="width:100%; text-align:center;">
+                    Book / Order on WhatsApp ↗
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WA_NUMBER = "919334957500";
+
+        // यहाँ अपना Instagram, Facebook और Twitter लिंक डाल दें
+        const SOCIAL_LINKS = {
+            instagram: "https://instagram.com",
+            facebook: "https://facebook.com",
+            twitter: "https://x.com"
+        };
+
+        const POSTERS_LOOP = [
+            {
+                badge: "POSTER 01 / 06 • WEBSITES",
+                title: "Build Websites",
+                desc: "Launch business websites, portfolios, blogs, and landing pages with clean design and fast mobile performance.",
+                img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80",
+                nextSection: "features"
+            },
+            {
+                badge: "POSTER 02 / 06 • E-COMMERCE",
+                title: "Online Stores",
+                desc: "Sell your products or services online with product catalogs, cart flow, and instant WhatsApp order checkout.",
+                img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80",
+                nextSection: "workflow"
+            },
+            {
+                badge: "POSTER 03 / 06 • SAAS & TOOLS",
+                title: "Web Apps & SaaS",
+                desc: "Build custom tools, admin dashboards, and client portals with structured layouts and live data views.",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80",
+                nextSection: "pricing"
+            },
+            {
+                badge: "POSTER 04 / 06 • BOOKINGS",
+                title: "Booking Platforms",
+                desc: "Manage appointments, slot bookings, and customer reservations effortlessly from desktop or mobile.",
+                img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
+                nextSection: "how-it-works"
+            },
+            {
+                badge: "POSTER 05 / 06 • INTERACTIVE",
+                title: "Chat & Interactive Builder",
+                desc: "Add interactive steps, forms, and guided customer flows directly inside your website or web app.",
+                img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80",
+                nextSection: "cta"
+            },
+            {
+                badge: "POSTER 06 / 06 • SOURCE CODE",
+                title: "Real Editable Code",
+                desc: "Full ownership with clean, editable source code, custom domains, and instant deployment.",
+                img: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=900&q=80",
+                nextSection: "top"
+            }
+        ];
+
+        let currentLoopIdx = 0;
+        let hi = false;
+
+        window.addEventListener("DOMContentLoaded", () => {
+            document.getElementById("igLink").href = SOCIAL_LINKS.instagram;
+            document.getElementById("fbLink").href = SOCIAL_LINKS.facebook;
+            document.getElementById("twLink").href = SOCIAL_LINKS.twitter;
+        });
+
+        function tilt3D(e, el) {
+            const rect = el.getBoundingClientRect();
+            const x = ((e.clientX - rect.left) / rect.width - 0.5) * 12;
+            const y = ((e.clientY - rect.top) / rect.height - 0.5) * -12;
+            el.style.transform = `rotateX(${y}deg) rotateY(${x}deg) translateY(-4px)`;
+        }
+
+        function reset3D(el) {
+            el.style.transform = "rotateX(0deg) rotateY(0deg) translateY(0px)";
+        }
+
+        function jumpToSection(id) {
+            const target = document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        function handleBuildUpClick() {
+            jumpToSection("pricing");
+            openLoopPopup(currentLoopIdx);
+            currentLoopIdx = (currentLoopIdx + 1) % POSTERS_LOOP.length;
+        }
+
+        function openLoopPopup(idx) {
+            currentLoopIdx = (idx + POSTERS_LOOP.length) % POSTERS_LOOP.length;
+            const item = POSTERS_LOOP[currentLoopIdx];
+
+            document.getElementById("popImg").src = item.img;
+            document.getElementById("popBadge").innerText = item.badge;
+            document.getElementById("popTitle").innerText = item.title;
+            document.getElementById("popDesc").innerText = item.desc;
+            document.getElementById("popLoopNav").style.display = "flex";
+            document.getElementById("popWaBtn").href =
+                `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello MG Glomo, I am interested in: " + item.title)}`;
+
+            document.getElementById("loopPopup").classList.add("open");
+        }
+
+        function stepLoopPopup(dir) {
+            openLoopPopup(currentLoopIdx + dir);
+            jumpToSection(POSTERS_LOOP[currentLoopIdx].nextSection);
+        }
+function openPlanPopup(planTitle, planDesc) {
+            document.getElementById("popImg").src =
+                "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80";
+            document.getElementById("popBadge").innerText = "MG GLOMO • SELECTED PLAN";
+            document.getElementById("popTitle").innerText = planTitle;
+            document.getElementById("popDesc").innerText = planDesc;
+            document.getElementById("popLoopNav").style.display = "flex";
+            document.getElementById("popWaBtn").href =
+                `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent("Hello MG Glomo, I want to select: " + planTitle)}`;
+
+            document.getElementById("loopPopup").classList.add("open");
+        }
+
+        function closeLoopPopup() {
+            document.getElementById("loopPopup").classList.remove("open");
+        }
+
+        function closePopupOnBg(e) {
+            if (e.target.id === "loopPopup") {
+                closeLoopPopup();
+            }
+        }
+
+        function toggleLang() {
+            hi = !hi;
+            document.getElementById("langBtn").innerText = hi ? "English / हिंदी" : "हिंदी / English";
+            document.getElementById("brandSub").innerText = hi ? "वेबसाइट बिल्ड" : "Website Build";
+            document.querySelectorAll(".foot-sub-txt").forEach(el => {
+                el.innerText = hi ? "वेबसाइट बिल्ड" : "Website Build";
+            });
+            document.getElementById("heroTitle").innerText = hi
+                ? "आइडिया से ऐप तक। कुछ ही मिनटों में"
+                : "From Idea to App. In Minutes";
+            document.getElementById("heroDesc").innerText = hi
+                ? "अपना आइडिया बताएं और MG Glomo उसे डिज़ाइन, फ़ीचर्स और एडिट करने योग्य कोड के साथ एक असली वेबसाइट या वेब ऐप में बदल देता है।"
+                : "Describe your idea and MG Glomo turns it into a real, functional website or web application — complete with design, features and editable code.";
+            document.getElementById("heroBtn").innerText = hi ? "बिल्ड अप ➔" : "Build Up ➔";
+            document.getElementById("heroExploreBtn").innerText = hi ? "पोस्टर देखें ↓" : "Explore Posters ↓";
+            document.getElementById("howTitle").innerText = hi ? "यह कैसे काम करता है" : "HOW IT WORKS";
+            document.getElementById("buildTitle").innerText = hi ? "आप क्या बना सकते हैं" : "What you can build";
+            document.getElementById("featTitle").innerText = hi ? "बेहतर और तेज़ निर्माण करें" : "Build smarter, not harder";
+            document.getElementById("priceTitle").innerText = hi ? "प्राइसिंग" : "Pricing";
+            document.getElementById("ctaTitle").innerText = hi
+                ? "कोई आइडिया है? MG Glomo के साथ बनाएं।"
+                : "Have an idea? Build it with MG Glomo.";
+            document.getElementById("ctaBtn").innerText = hi ? "मुफ़्त में बनाना शुरू करें" : "Start building for free";
+            document.getElementById("builderNameTxt").innerText = hi
+                ? "बिल्ड नेम: मणिकांत मौर्या (Manikant Maurya)"
+                : "Builder Name: Manikant Maurya";
+            document.getElementById("builderAddrTxt").innerText = hi
+                ? "पता: मुरारचक, पालीगंज, पटना - 801110"
+                : "Address: Murarchak, Paliganj, Patna - 801110";
+        }
+    </script>
+</body>
+</html>
+
+ 
